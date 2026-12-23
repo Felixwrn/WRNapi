@@ -40,7 +40,8 @@ public class DevModeManager {
     static boolean isSupportedApiVersion(String apiVersion) {
         return apiVersion != null
                 && (apiVersion.equals("1.21") || apiVersion.startsWith("1.21.")
-                || apiVersion.equals("26.3") || apiVersion.startsWith("26.3."));
+                || apiVersion.equals("26.3") || apiVersion.startsWith("26.3.")
+                || apiVersion.equals("26.4") || apiVersion.startsWith("26.4."));
     }
 
     public void checkPlugins() {
