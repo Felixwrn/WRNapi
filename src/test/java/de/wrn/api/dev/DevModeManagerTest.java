@@ -19,16 +19,24 @@ class DevModeManagerTest {
     }
 
     @Test
+    void keepsMinecraft264PluginsEnabled() {
+        assertTrue(DevModeManager.isSupportedApiVersion("26.4"));
+        assertTrue(DevModeManager.isSupportedApiVersion("26.4.1"));
+    }
+
+    @Test
     void rejectsMissingAndOtherApiVersions() {
         assertFalse(DevModeManager.isSupportedApiVersion(null));
         assertFalse(DevModeManager.isSupportedApiVersion("1.20"));
         assertFalse(DevModeManager.isSupportedApiVersion("1.22"));
         assertFalse(DevModeManager.isSupportedApiVersion("26.2"));
+        assertFalse(DevModeManager.isSupportedApiVersion("26.5"));
     }
 
     @Test
     void rejectsVersionsThatOnlyShareThePrefix() {
         assertFalse(DevModeManager.isSupportedApiVersion("1.210"));
         assertFalse(DevModeManager.isSupportedApiVersion("26.30"));
+        assertFalse(DevModeManager.isSupportedApiVersion("26.40"));
     }
 }
